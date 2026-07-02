@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IRG Manager Training</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1C2521;
+    --paper:#FAF8F4;
+    --paper-dim:#F1EDE4;
+    --brass:#B8823C;
+    --brass-dark:#96682C;
+    --slate:#5B6B66;
+    --line:#DDD7C9;
+    --white:#FFFFFF;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  .eyebrow{
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--brass-dark);
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    font-weight:500;
+    line-height:1.15;
+    margin:0;
+  }
+  a{color:inherit;}
+
+  .topbar{
+    position:sticky; top:0; z-index:10;
+    background:rgba(250,248,244,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar-inner{
+    max-width:760px; margin:0 auto;
+    padding:16px 24px;
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px;
+  }
+  .brand{
+    font-family:'Fraunces',serif;
+    font-size:1rem;
+    font-weight:600;
+  }
+  .brand span{color:var(--brass-dark);}
+  .restart-link{
+    font-size:.8rem;
+    color:var(--slate);
+    text-decoration:none;
+    border-bottom:1px solid transparent;
+  }
+  .restart-link:hover{border-color:var(--slate);}
+  .progress-track{
+    height:3px; background:var(--line);
+    max-width:760px; margin:0 auto;
+  }
+  .progress-fill{
+    height:100%; background:var(--brass);
+    width:0%;
+    transition:width .5s ease;
+  }
+
+  .wrap{
+    max-width:640px;
+    margin:0 auto;
+    padding:56px 24px 96px;
+  }
+  .screen{display:none;}
+  .screen.active{display:block; animation:fade .4s ease;}
+  @keyframes fade{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .intake h1{font-size:2rem; margin-bottom:14px;}
+  .intake p.lede{
+    color:var(--slate);
+    font-size:1rem;
+    line-height:1.6;
+    max-width:50ch;
+    margin-bottom:36px;
+  }
+  .module-list{
+    list-style:none; margin:0 0 40px; padding:0;
+    border-top:1px solid var(--line);
+  }
+  .module-list li{
+    display:flex; align-items:baseline; gap:14px;
+    padding:13px 0;
+    border-bottom:1px solid var(--line);
+    font-size:.92rem;
+  }
+  .module-list .num{
+    font-family:'Fraunces',serif;
+    color:var(--brass-dark);
+    font-size:.85rem;
+    width:18px;
+  }
+
+  .btn{
+    appearance:none; border:none; cursor:pointer;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Inter',sans-serif;
+    font-weight:600;
+    font-size:.9rem;
+    padding:14px 26px;
+    border-radius:3px;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:background .2s ease, opacity .2s ease, transform .2s ease;
+  }
+  .btn:hover{background:var(--brass-dark);}
+  .btn:active{transform:translateY(1px);}
+  .btn-ghost{
+    background:transparent;
+    color:var(--slate);
+    border:1px solid var(--line);
+  }
+  .btn-ghost:hover{background:var(--paper-dim); color:var(--ink);}
+
+  .module-head{margin-bottom:28px;}
+  .module-head .eyebrow{margin-bottom:10px; display:block;}
+  .module-head h2{font-size:1.7rem; margin-bottom:12px;}
+  .module-head p{
+    color:var(--slate);
+    font-size:.98rem;
+    line-height:1.65;
+    max-width:54ch;
+  }
+  .video-frame{
+    background:var(--ink);
+    border-radius:5px;
+    overflow:hidden;
+    margin-bottom:32px;
+    aspect-ratio:16/9;
+    position:relative;
+  }
+  .video-frame iframe{
+    width:100%; height:100%; border:0; display:block;
+  }
+  .video-frame .vidyard-player-embed{
+    width:100% !important; height:100% !important;
+    object-fit:cover; display:block;
+  }
+  .module-footer{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:16px; flex-wrap:wrap;
+  }
+  .module-count{
+    font-size:.8rem; color:var(--slate); letter-spacing:.03em;
+  }
+
+  .complete h1{font-size:2rem; margin-bottom:14px;}
+  .complete p.lede{color:var(--slate); font-size:1rem; line-height:1.6; max-width:50ch; margin-bottom:8px;}
+
+  @media (max-width:520px){
+    .wrap{padding:40px 18px 72px;}
+    .intake h1, .complete h1{font-size:1.6rem;}
+    .module-head h2{font-size:1.4rem;}
+  }
+
+  :focus-visible{outline:2px solid var(--brass); outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">IRG Manager Training</div>
+    <a href="#" class="restart-link" id="restartLink">Start over →</a>
+  </div>
+</div>
+<div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+
+<div class="wrap">
+
+  <section class="screen active intake" id="screen-intake">
+    <h1>Sling Scheduling: Getting Started</h1>
+    <p class="lede">A full walkthrough of Toast's scheduling app, Sling — covering the dashboard, daily roster, shifts, swaps, labor costs, and reports.</p>
+
+    <ul class="module-list">
+      <li><span class="num">01</span> Sling Scheduling by Toast</li>
+    </ul>
+
+    <button class="btn" id="startBtn">Begin →</button>
+  </section>
+
+  <section class="screen" id="screen-module-1">
+    <div class="module-head">
+      <span class="eyebrow">Module 01 of 01</span>
+      <h2>Sling Scheduling by Toast</h2>
+      <p>A walkthrough of Toast's scheduling app, Sling — including the dashboard, daily roster, employees and groups, schedules and shifts, shift swaps, labor costs, tasks, messages, reports, and general settings.</p>
+    </div>
+    <div class="video-frame">
+      <img
+        class="vidyard-player-embed"
+        src="https://play.vidyard.com/4fZA8BUw7TMXXCohPPzzha.jpg"
+        data-uuid="4fZA8BUw7TMXXCohPPzzha"
+        data-v="4"
+        data-type="inline"
+        alt="Sling Scheduling by Toast"
+      >
+    </div>
+    <div class="module-footer">
+      <span class="module-count">1 of 1</span>
+      <button class="btn next-btn" data-next="screen-complete">Mark Complete & Finish →</button>
+    </div>
+  </section>
+
+  <section class="screen complete" id="screen-complete">
+    <h1>Training complete</h1>
+    <p class="lede">You've finished the Sling scheduling walkthrough. Nice work.</p>
+    <button class="btn btn-ghost" id="restartBtn" style="margin-top:16px;">Start over</button>
+  </section>
+
+</div>
+
+<script src="https://play.vidyard.com/embed/v4.js"></script>
+<script>
+(function(){
+  const STORAGE_KEY = 'irg_sling_training';
+  const screens = ['screen-intake','screen-module-1','screen-complete'];
+  const totalModules = 1;
+
+  function getData(){
+    try{ return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+    catch(e){ return {}; }
+  }
+  function setData(data){
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }
+  function showScreen(id){
+    screens.forEach(s => document.getElementById(s).classList.toggle('active', s === id));
+    const idx = screens.indexOf(id);
+    const progress = id === 'screen-intake' ? 0 : id === 'screen-complete' ? 100 : Math.round((idx / (totalModules+1)) * 100);
+    document.getElementById('progressFill').style.width = progress + '%';
+    window.scrollTo({top:0, behavior:'smooth'});
+    const data = getData();
+    data.currentScreen = id;
+    setData(data);
+  }
+
+  const existing = getData();
+  if(existing.currentScreen){
+    showScreen(existing.currentScreen);
+  }
+
+  document.getElementById('startBtn').addEventListener('click', function(){
+    showScreen('screen-module-1');
+  });
+
+  document.querySelectorAll('.next-btn').forEach(btn => {
+    btn.addEventListener('click', function(){
+      showScreen(btn.getAttribute('data-next'));
+    });
+  });
+
+  function restart(){
+    localStorage.removeItem(STORAGE_KEY);
+    showScreen('screen-intake');
+  }
+  document.getElementById('restartLink').addEventListener('click', function(e){ e.preventDefault(); restart(); });
+  document.getElementById('restartBtn').addEventListener('click', restart);
+})();
+</script>
+
+</body>
+</html>
